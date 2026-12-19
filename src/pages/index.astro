@@ -1,3 +1,4 @@
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
@@ -7,12 +8,6 @@ const featured = posts.find(p=>p.data.featured) ?? posts[0];
 const latest = posts.filter(p=>p.id !== featured?.id).slice(0,3);
 ---
 <BaseLayout title="Hackthic" description={site.description}>
-  <script is:inline slot="head" async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPJD32HP"></script>
-  <script is:inline slot="head">
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <section class="hero shell">
     <div class="hero-copy">
       <div class="eyebrow"><span class="pulse"></span> A personal tech & learning journal</div>
