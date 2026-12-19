@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const topics=[{id:'engineering',n:'01',name:'Engineering & code',desc:'Web development, backend systems, programming fundamentals, debugging and the tools that make software work.'},{id:'building',n:'02',name:'Projects & experiments',desc:'Things I build, architecture choices, trade-offs, mistakes and practical lessons from shipping.'},{id:'learning',n:'03',name:'Learning & growth',desc:'Study notes, resources, mental models, productivity experiments and ideas worth revisiting.'},{id:'journey',n:'04',name:'Career & life notes',desc:'Career decisions, collaboration, communication, teaching and reflections from the road.'}];
+---
+<BaseLayout title="Topics" description="Explore Hackthic topics: engineering, projects, learning and career reflections.">
+<section class="page-hero shell"><div class="eyebrow">A MAP OF MY CURIOSITY</div><h1>Follow a <span class="gradient-text">thread.</span></h1><p>Not everything I learn fits into one box. These are the broad themes you’ll find around here.</p></section>
+<section class="shell topic-page-list">{topics.map(t=><article id={t.id} class="topic-page-item"><span>{t.n}</span><div><h2>{t.name}</h2><p>{t.desc}</p></div><a href="/blog" aria-label={`Browse writing about ${t.name}`}>↗</a></article>)}</section>
+</BaseLayout>

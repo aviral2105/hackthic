@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){const posts=await getCollection('blog',({data})=>!data.draft);return posts.map(post=>({params:{slug:post.id},props:{post}}));}
+const {post}=Astro.props; const {Content}=await render(post); const p=post.data;
+---
+<BaseLayout title={p.title} description={p.description} image={p.thumbnail}>
+<article class="article-shell">
+  <a class="back-link" href="/blog">← Back to writing</a>
+  <header class="article-header"><div class="post-meta"><span>{p.category}</span><span>·</span><time datetime={p.pubDate.toISOString()}>{p.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time><span>·</span><span>{p.readingTime}</span></div><h1>{p.title}</h1><p class="article-deck">{p.description}</p><div class="article-byline"><span class="mini-avatar">AP</span><span>Written by <strong>Aviral Pandey</strong></span></div></header>
+  <img class="article-cover" src={p.thumbnail} alt="" width="1200" height="630"/>
+  <div class="prose"><Content /></div>
+  <div class="article-end"><span>Thanks for reading.</span><a href="/blog">Explore more writing ↗</a></div>
+</article>
+</BaseLayout>

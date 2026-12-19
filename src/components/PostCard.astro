@@ -1,0 +1,14 @@
+---
+const { post, index = 0 } = Astro.props;
+const p = post.data;
+---
+<article class="post-card reveal" data-reveal style={`--delay:${index * 70}ms`}>
+  <a class="post-image" href={`/blog/${post.id}/`} aria-label={`Read ${p.title}`}>
+    <img src={p.thumbnail} alt="" loading="lazy" decoding="async" width="1200" height="630" />
+    <span class="image-arrow" aria-hidden="true">↗</span>
+  </a>
+  <div class="post-meta"><span>{p.category}</span><span>·</span><time datetime={p.pubDate.toISOString()}>{p.pubDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</time><span>·</span><span>{p.readingTime}</span></div>
+  <h3><a href={`/blog/${post.id}/`}>{p.title}</a></h3>
+  <p>{p.description}</p>
+  <a class="text-link" href={`/blog/${post.id}/`}>Read article <span>↗</span></a>
+</article>

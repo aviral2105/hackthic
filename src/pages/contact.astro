@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {site} from '../data/site';
+---
+<BaseLayout title="Contact" description="Get in touch with Aviral Pandey about technology, collaboration, ideas or feedback.">
+<section class="page-hero shell"><div class="eyebrow">OPEN TO GOOD CONVERSATIONS</div><h1>Have an idea?<br/><span class="gradient-text">Let’s talk.</span></h1><p>Questions, thoughtful feedback, collaboration ideas or just a hello — my inbox is open.</p></section>
+<section class="shell contact-layout"><div class="contact-panel"><span class="contact-icon">✉</span><div class="eyebrow">EMAIL</div><h2>Drop me a line.</h2><p>The best way to reach me is by email. I’ll get back when I can.</p><a class="button button-primary" href={`mailto:${site.email}?subject=${encodeURIComponent('Hello from Hackthic')}`}>Email Aviral ↗</a><button class="copy-email" data-email={site.email}>Copy email address</button><span class="copy-status" aria-live="polite"></span></div><div class="contact-social"><div class="eyebrow">AROUND THE WEB</div><a href={site.socials.github} target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a><a href={site.socials.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><b>↗</b></a><a href={site.socials.youtube} target="_blank" rel="noreferrer"><span>YouTube · Learning Day</span><b>↗</b></a><a href={site.socials.twitter} target="_blank" rel="noreferrer"><span>Twitter / X</span><b>↗</b></a></div></section>
+<script>const copy=document.querySelector('.copy-email');copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.dataset.email||'');document.querySelector('.copy-status').textContent='Copied!';}catch{document.querySelector('.copy-status').textContent='Please copy hackthic@gmail.com';}});</script>
+</BaseLayout>

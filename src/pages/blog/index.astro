@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const posts=(await getCollection('blog',({data})=>!data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+---
+<BaseLayout title="Writing" description="Articles, technical notes, build logs and learning reflections by Aviral Pandey.">
+<section class="page-hero shell"><div class="eyebrow">THE HACKTHIC JOURNAL</div><h1>Writing from the<br/><span class="gradient-text">learning curve.</span></h1><p>Technical deep dives, project notes, honest reflections and the little things worth remembering.</p></section>
+<section class="section shell blog-listing"><div class="listing-top"><span>{posts.length} {posts.length===1?'article':'articles'} published</span><span>Sorted newest first ↓</span></div>{posts.length?<div class="post-grid">{posts.map((post,i)=><PostCard post={post} index={i}/>)}</div>:<div class="empty-hint">No posts yet. The first one is on its way.</div>}</section>
+</BaseLayout>

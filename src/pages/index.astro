@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+const posts = (await getCollection('blog', ({data}) => !data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const featured = posts.find(p=>p.data.featured) ?? posts[0];
+const latest = posts.filter(p=>p.id !== featured?.id).slice(0,3);
+---
+<BaseLayout title="Hackthic" description={site.description}>
+  <section class="hero shell">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> A personal tech & learning journal</div>
+      <h1>Curiosity<br/>into <span class="gradient-text">craft.</span></h1>
+      <p class="hero-lede">Notes from the journey of building software, learning deeply, solving problems and figuring things out along the way.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/blog">Explore the writing <span>↗</span></a><a class="button button-ghost" href="/about">A little about me</a></div>
+      <div class="hero-proof"><div class="avatar-stack"><span>AP</span><span>H</span><span>↗</span></div><p><strong>Build. Learn. Share.</strong><br/><small>Ideas from the workbench, not a pedestal.</small></p></div>
+    </div>
+    <div class="hero-art" aria-label="Abstract Hackthic brand artwork">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card art-card-main"><span class="art-kicker">THE WORKBENCH</span><div class="code-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="art-bottom"><span>thinking in progress</span><span class="live-dot"></span></div></div>
+      <div class="float-chip chip-code"><span>⌘</span> code / create</div><div class="float-chip chip-learn">✳ keep learning</div>
+      <div class="art-star star-a">✳</div><div class="art-star star-b">✦</div>
+      <div class="art-caption">001 — Ideas in motion</div>
+    </div>
+  </section>
+  <section class="ticker" aria-label="Topics"><div class="ticker-track"><span>SOFTWARE ENGINEERING</span><b>✳</b><span>LEARNING IN PUBLIC</span><b>✳</b><span>BUILDING THINGS</span><b>✳</b><span>CAREER NOTES</span><b>✳</b><span>SOFTWARE ENGINEERING</span><b>✳</b><span>LEARNING IN PUBLIC</span><b>✳</b></div></section>
+  <section class="section shell">
+    <div class="section-heading"><div><div class="eyebrow">THE LATEST THINKING</div><h2>Fresh from the <span class="gradient-text">workbench.</span></h2></div><a class="text-link" href="/blog">All writing <span>↗</span></a></div>
+    {featured && <div class="featured-post reveal" data-reveal><a class="featured-image" href={`/blog/${featured.id}/`}><img src={featured.data.thumbnail} alt="" loading="lazy" width="1200" height="630"/><span class="featured-label">FEATURED NOTE</span></a><div class="featured-copy"><div class="post-meta"><span>{featured.data.category}</span><span>·</span><time>{featured.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time><span>·</span><span>{featured.data.readingTime}</span></div><h3><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h3><p>{featured.data.description}</p><a class="button button-outline" href={`/blog/${featured.id}/`}>Read the story ↗</a></div></div>}
+    {latest.length > 0 && <div class="post-grid">{latest.map((post,i)=><PostCard post={post} index={i}/>)}</div>}
+    {posts.length === 1 && <div class="empty-hint">More notes are in the making. <a href="/blog">Visit the blog →</a></div>}
+  </section>
+  <section class="topics-band"><div class="shell topics-inner"><div><div class="eyebrow">WHAT I WRITE ABOUT</div><h2>Many interests.<br/><span class="gradient-text">One curious mind.</span></h2></div><div class="topic-list"><a href="/topics#engineering"><span>01</span> Engineering & code <b>↗</b></a><a href="/topics#building"><span>02</span> Projects & experiments <b>↗</b></a><a href="/topics#learning"><span>03</span> Learning & growth <b>↗</b></a><a href="/topics#journey"><span>04</span> Career & life notes <b>↗</b></a></div></div></section>
+  <section class="closing-cta shell"><div class="cta-orb">✳</div><div class="eyebrow">STAY CURIOUS</div><h2>Good ideas deserve<br/>to be <span class="gradient-text">shared.</span></h2><p>Come along for the experiments, lessons and occasional breakthroughs.</p><a class="button button-primary" href="/about">Get to know Aviral ↗</a></section>
+</BaseLayout>
